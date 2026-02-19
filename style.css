@@ -1,0 +1,216 @@
+/* --- RESET E CENTRALIZAÇÃO TOTAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100vh; /* Garante que ocupe a tela toda */
+    background-color: #f9f9f9;
+    overflow-x: hidden; /* Evita rolagem horizontal indesejada */
+}
+
+body {
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente em telas grandes */
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px; /* Largura máxima para não espalhar demais em monitores UltraWide */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto; /* Reforço para centralizar o bloco no meio da tela */
+}
+/* --- TRAVANDO A TELA (Fim das barras de rolagem) --- */
+html, body {
+    width: 100vw;
+    height: 100dvh; /* Usa a altura exata da tela do celular */
+    overflow: hidden; /* Corta qualquer barra de rolagem */
+    background-color: #f9f9f9;
+}
+body {
+    font-family: 'Quicksand', sans-serif;
+    /* ... resto do código ... */
+}
+
+#tituloPrincipal {
+    font-weight: 700; /* Mais grossinho para o título */
+}
+
+#texto-biblico {
+    font-weight: 500; /* Médio para o versículo */
+}
+
+
+/* Ajuste no título para não ocupar muito espaço em telas pequenas */
+#tituloPrincipal {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-align: center;
+    color: #333;
+}
+/* Estilo dos blocos */
+.bloco {
+    color: #000000;
+    padding: 23px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 10px 10px -5px rgb(133, 136, 149);
+
+
+}
+.bloco:active {
+    transform: scale(0.97); /* Efeito de clique */
+}
+
+/* Classe para esconder as coisas no JS */
+.escondido {
+    display: none !important;
+}
+/* Estilos da Área do Cartão */
+#areaVersiculo {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#cartao {
+    width: 280px;
+    
+    /* --- A MÁGICA ACONTECE AQUI --- */
+    min-height: 380px; /* Mantém o tamanho bonito para versículos curtos */
+    height: auto;      /* Permite que o cartão estique para baixo se o texto for longo */
+    
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    cursor: pointer;
+    
+    /* Flexbox para separar o texto dos ícones */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px; /* Adiciona um respiro extra entre o texto e o rodapé */
+    padding: 30px 20px;
+    box-sizing: border-box;
+    
+    color: #333; 
+    transition: transform 0.2s, background-color 0.4s ease;
+}
+
+#cartao:active {
+    transform: scale(0.97); /* Efeito de clique */
+}
+
+/* Centraliza o texto no meio do cartão */
+.conteudo-cartao {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#texto-biblico {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+#referencia-biblica {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.dica {
+    display: block;
+    margin-top: 15px; /* Diminui um pouco o espaço em cima para não empurrar muito */
+    font-size: 0.7rem; /* Deixa a letra bem menor (você pode testar 0.6rem se quiser ainda menor) */
+    opacity: 0.6; /* Deixa a cor um pouco mais transparente/apagada */
+    text-align: center; /* Garante que fique centralizado */
+}
+/* Botão voltar sem bordas pretas */
+#btnVoltar {
+    margin-top: 30px;
+    padding: 12px 40px;
+    font-size: 1.1rem;
+    background-color: #aed6f1; 
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+}
+#btnVoltar:focus, #btnVoltar:active {
+    transform: scale(0.97); /* Efeito de clique */
+    outline: none;
+}
+
+/* ============================= */
+/* 📱 MENOR QUE 480px (Padrão)  */
+/* 1 coluna                     */
+/* ============================= */
+
+.grid {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px; /* Limita a largura do grid para os botões não ficarem gigantes */
+    justify-content: center; /* Centraliza os itens dentro do grid */
+    align-content: center;
+    padding: 20px 0;
+}
+
+/* Suas Media Queries corrigidas */
+@media (min-width: 480px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1280px) {
+    .grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+/* --- CORES INDIVIDUAIS PARA CADA EMOÇÃO --- */
+
+/* 1º Botão: FELIZ (Amarelo suave) */
+.bloco:nth-child(1) { 
+    background-color: #f9e79f; 
+}
+
+/* 2º Botão: TRISTE (Azul suave) */
+.bloco:nth-child(2) { 
+    background-color: #aed6f1; 
+}
+
+/* 3º Botão: ANSIOSO (Laranja suave) */
+.bloco:nth-child(3) { 
+    background-color: #f5cba7; 
+}
+
+/* 4º Botão: IRRITADO (Vermelho/Salmão suave) */
+.bloco:nth-child(4) { 
+    background-color: #f5b7b1; 
+}
+
+/* 5º Botão: COM MEDO (Roxo suave) */
+.bloco:nth-child(5) { 
+    background-color: #d2b4de; 
+}
+
+/* 6º Botão: AGRADECIDO (Verde suave) */
+.bloco:nth-child(6) { 
+    background-color: #a9dfbf; 
+}
+
